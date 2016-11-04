@@ -1,4 +1,4 @@
-# Deploy the server to Tomcat 8.0 on Ubuntu 14.04
+# Deploy to Tomcat 8.0 on Ubuntu 14.04
 
 ## Create Tomcat User
 For security purposes, Tomcat should be run as an unprivileged user (i.e. not root) so create a new user and group that will run the Tomcat service. Create a new `tomcat` group and a user `tomcat`. Make the user a member of the tomcat group, with a home directory of Tomcat where Tomcat installed e.g. `/opt/tomcat`, and with a shell of `/bin/false` so nobody can log into the account:
@@ -53,7 +53,7 @@ Paste in the following script:
   end script
 ```
 
-Save and exit. Now Tomcat is ready to be run. Start it with the following command: `sudo initctl start tomcat`.
+Save and exit. 
 
 ## Configure Tomcat Management Page
 Edit `tomcat-users.xml` file:
@@ -70,3 +70,14 @@ Copy and paste in the following content:
   <user username="tomcat" password="gim2016" roles="tomcat,role1,admin-gui,mana$
 </tomcat-users>
 ```
+Now Tomcat is ready to be run. Start it with the following command: `sudo initctl start tomcat`.
+
+## Deploy the WAR File
+
+Go to the Tomcat Manager App via the link `http://localhost:8080/manager/html`.
+
+In the Deploy section, WAR file to deploy subsection, click on Browse. The WAR file can be found in `target` directory after [HAPI-FHIR-JPASERVER](https://github.com/rqg0717/HAPI-FHIR-JPASERVER) built by using `mvn -X install` please check [the official document](http://hapifhir.io/doc_jpa.html) for details. 
+
+Hit Deploy button and done.
+
+Now the server can be accessed at the following URL: http://localhost:8080/gim-fhir/
