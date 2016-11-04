@@ -80,4 +80,4 @@ In the Deploy section, WAR file to deploy subsection, click on Browse. The WAR f
 
 Hit Deploy button and done.
 
-Now the server can be accessed at the following URL: http://localhost:8080/gim-fhir/
+Now the server can be accessed at the following URL: http://localhost:8080/hapi-fhir-jpaserver/
