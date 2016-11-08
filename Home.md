@@ -1,5 +1,37 @@
 # Deploy to Tomcat 8.0 on Ubuntu 14.04
 
+## Install MySQL
+```
+$ sudo apt-get update
+$ sudo apt-get install mysql-server
+$ sudo mysql_secure_installation
+$ sudo mysql_install_db
+```
+Edit mysql config file:
+```
+$ sudo nano /etc/mysql/my.cnf
+```
+Comment out following lines:
+```
+#bind-address           = 127.0.0.1
+#skip-networking
+```
+and then
+```
+$ sudo service mysql restart
+```
+Change GRANT privilege:
+```
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY 'password' WITH GRANT OPTION;
+mysql> FLUSH PRIVILEGES;
+```
+
+## Install Java 8
+```
+$ sudo apt-add-repository ppa:webupd8team/java
+$ sudo apt-get update
+$ sudo apt-get install oracle-java8-installer
+```
 ## Create Tomcat User
 For security purposes, Tomcat should be run as an unprivileged user (i.e. not root) so create a new user and group that will run the Tomcat service. Create a new `tomcat` group and a user `tomcat`. Make the user a member of the tomcat group, with a home directory of Tomcat where Tomcat installed e.g. `/opt/tomcat`, and with a shell of `/bin/false` so nobody can log into the account:
 ```
