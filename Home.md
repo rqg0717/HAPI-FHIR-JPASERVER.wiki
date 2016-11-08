@@ -70,7 +70,7 @@ Paste in the following script:
   setuid tomcat
   setgid tomcat
 
-  env JAVA_HOME=/usr/lib/jvm/java/jre
+  env JAVA_HOME=/usr/lib/jvm/java-8-oracle/jre
   env CATALINA_HOME=/opt/tomcat
 
   # Modify these options as needed
