@@ -44,8 +44,9 @@ $ sudo useradd -s /bin/false -g tomcat -d /opt/tomcat tomcat
 Go to the Tomcat home and creat `target/lucenefiles/` for deployment use later, then give `tomcat` user write access to it and the `conf` directory, also read access to the files in the path:
 ```
 $ sudo chgrp -R tomcat conf target
-$ sudo chmod g+rwx conf target
+$ sudo chmod g+rwx conf
 $ sudo chmod g+r conf/*
+$ sudo chmod +rw target/*
 ```
 Make sure 'tomcat' user the owner of the work, temp, and logs directories:
 ```
