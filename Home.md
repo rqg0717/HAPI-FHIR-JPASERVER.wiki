@@ -100,7 +100,7 @@ Copy and paste in the following content:
   <role rolename="role1"/>
   <role rolename="manager-gui"/>
   <role rolename="admin-gui"/>
-  <user username="tomcat" password="gim2016" roles="tomcat,role1,admin-gui,mana$
+  <user username="tomcat" password="password" roles="tomcat,role1,admin-gui,manager-gui/>
 </tomcat-users>
 ```
 Now Tomcat is ready to be run. Start it with the following command: `sudo initctl start tomcat`.
